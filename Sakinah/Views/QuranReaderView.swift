@@ -7,31 +7,27 @@ struct QuranReaderView: View {
     @State private var pageNumber: Int = 1
     @State private var showIndex = false
     @State private var showSearch = false
-    @State private var dragOffset: CGFloat = 0
     @State private var fontSize: CGFloat = 25
     @State private var bookmarkedPage: Int = 0
     @State private var textMode = false
+    @State private var zoom: CGFloat = 1
+    @State private var lastZoom: CGFloat = 1
+    @State private var pan: CGSize = .zero
+    @State private var lastPan: CGSize = .zero
     @StateObject private var images = MushafImageStore()
 
     private let totalPages = 604
 
     var body: some View {
         NavigationStack {
-            ZStack {
+            ZStack(alignment: .top) {
                 Theme.paper.ignoresSafeArea()
+                pageLayer
                 VStack(spacing: 0) {
-                    header
-                    divider
-                    pageBody
-                    footer
+                    headerOverlay
+                    Spacer(minLength: 0)
+                    footerOverlay
                 }
-                .overlay(
-                    RoundedRectangle(cornerRadius: 2)
-                        .stroke(Theme.gold.opacity(0.18), lineWidth: 1)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 4)
-                        .allowsHitTesting(false)
-                )
             }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showIndex) {
@@ -63,114 +59,163 @@ struct QuranReaderView: View {
         }
     }
 
-    // MARK: - Thin header row
+    // MARK: - Page, edge to edge
 
-    private var header: some View {
-        HStack(spacing: 10) {
-            Button { showIndex = true } label: {
-                Image(systemName: "square.grid.2x2")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Theme.gold)
-                    .frame(width: 28, height: 28)
-            }
-            .buttonStyle(.plain)
-
-            Text(surahTitle)
-                .font(Typo.semibold(15))
-                .foregroundStyle(Theme.ink)
-                .lineLimit(1)
-
-            Spacer(minLength: 0)
-
-            Text("الجزء \(ArabicNum.string(currentJuz))")
-                .font(Typo.medium(12))
-                .foregroundStyle(Theme.gold)
-
-            Menu {
-                Button("تكبير الخط") { fontSize = min(34, fontSize + 2) }
-                Button("تصغير الخط") { fontSize = max(19, fontSize - 2) }
-                Button("البحث في المصحف") { showSearch = true }
-                Button(textMode ? "عرض صور المصحف" : "عرض نص الصفحة") { textMode.toggle() }
-            } label: {
-                Image(systemName: "ellipsis")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Theme.gold)
-                    .frame(width: 26, height: 28)
-            }
-
-            Button { toggleBookmark() } label: {
-                Image(systemName: isBookmarked ? "bookmark.fill" : "bookmark")
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(Theme.gold)
-                    .frame(width: 26, height: 28)
-            }
-            .buttonStyle(.plain)
-        }
-        .padding(.horizontal, 14)
-        .padding(.top, 8)
-        .padding(.bottom, 6)
-    }
-
-    private var divider: some View {
-        Rectangle()
-            .fill(Theme.gold.opacity(0.28))
-            .frame(height: 1)
-            .padding(.horizontal, 12)
-    }
-
-    // MARK: - Page
-
-    private var pageBody: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(spacing: 8) {
+    private var pageLayer: some View {
+        GeometryReader { geo in
+            Group {
                 if textMode || images.didFail(page: pageNumber) {
-                    if let page = quran.page(pageNumber) {
-                        if images.didFail(page: pageNumber) {
-                            Text("تعذّر تحميل صورة الصفحة — عرض نصي")
-                                .font(Typo.regular(10))
-                                .foregroundStyle(Theme.inkFaint)
-                                .padding(.top, 6)
-                        }
-                        MushafPageText(page: page,
-                                       surahs: surahMap,
-                                       basmala: basmalaText,
-                                       fontSize: fontSize,
-                                       lineSpacing: fontSize * 0.55,
-                                       textColor: UIColor(Theme.ink),
-                                       accentColor: UIColor(Theme.gold))
-                            .frame(maxWidth: .infinity)
+                    ScrollView(showsIndicators: false) {
+                        textPage
                     }
                 } else {
                     MushafPageImage(store: images, page: pageNumber) {
                         images.retry(page: pageNumber)
                     }
+                    .scaleEffect(zoom)
+                    .offset(pan)
                 }
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 6)
+            .frame(width: geo.size.width, height: geo.size.height, alignment: .center)
+            .clipped()
+            .contentShape(Rectangle())
+            .gesture(zoomGesture)
+            .simultaneousGesture(swipeOrPanGesture)
+            .onTapGesture(count: 2) {
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    zoom = zoom > 1.05 ? 1 : 1.9
+                    lastZoom = zoom
+                    pan = .zero
+                    lastPan = .zero
+                }
+            }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .offset(x: dragOffset)
-        .gesture(
-            DragGesture(minimumDistance: 20)
-                .onChanged { value in
-                    dragOffset = max(-50, min(50, value.translation.width * 0.22))
-                }
-                .onEnded { value in
-                    let dx = value.translation.width
-                    withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
-                        dragOffset = 0
+        .ignoresSafeArea(edges: .bottom)
+    }
+
+    private var textPage: some View {
+        VStack(spacing: 6) {
+            if images.didFail(page: pageNumber) {
+                Text("تعذّر تحميل صورة الصفحة — عرض نصي")
+                    .font(Typo.regular(10))
+                    .foregroundStyle(Theme.inkFaint)
+                    .padding(.top, 44)
+            }
+            if let page = quran.page(pageNumber) {
+                MushafPageText(page: page,
+                               surahs: surahMap,
+                               basmala: basmalaText,
+                               fontSize: fontSize,
+                               lineSpacing: fontSize * 0.55,
+                               textColor: UIColor(Theme.ink),
+                               accentColor: UIColor(Theme.gold))
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 14)
+            }
+        }
+        .padding(.bottom, 90)
+    }
+
+    private var zoomGesture: some Gesture {
+        MagnificationGesture()
+            .onChanged { value in
+                zoom = min(3.2, max(1, lastZoom * value))
+            }
+            .onEnded { _ in
+                lastZoom = zoom
+                if zoom <= 1.02 {
+                    withAnimation(.easeOut(duration: 0.2)) {
+                        zoom = 1
+                        pan = .zero
+                        lastPan = .zero
                     }
-                    if dx < -70 {
-                        goToPage(pageNumber + 1)
-                    } else if dx > 70 {
-                        goToPage(pageNumber - 1)
-                    }
                 }
+            }
+    }
+
+    private var swipeOrPanGesture: some Gesture {
+        DragGesture(minimumDistance: 16)
+            .onChanged { value in
+                guard zoom > 1.02 else { return }
+                pan = CGSize(width: lastPan.width + value.translation.width,
+                             height: lastPan.height + value.translation.height)
+            }
+            .onEnded { value in
+                if zoom > 1.02 {
+                    lastPan = pan
+                    return
+                }
+                let dx = value.translation.width
+                if dx < -60 {
+                    goToPage(pageNumber + 1)
+                } else if dx > 60 {
+                    goToPage(pageNumber - 1)
+                }
+            }
+    }
+
+    // MARK: - Chrome that floats over the page
+
+    private var headerOverlay: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 10) {
+                Button { showIndex = true } label: {
+                    Image(systemName: "square.grid.2x2")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Theme.gold)
+                        .frame(width: 30, height: 30)
+                }
+                .buttonStyle(.plain)
+
+                Text(surahTitle)
+                    .font(Typo.semibold(15))
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+
+                Spacer(minLength: 0)
+
+                Text("الجزء \(ArabicNum.string(currentJuz))")
+                    .font(Typo.medium(12))
+                    .foregroundStyle(Theme.gold)
+
+                Menu {
+                    Button("تكبير الخط") { fontSize = min(34, fontSize + 2) }
+                    Button("تصغير الخط") { fontSize = max(19, fontSize - 2) }
+                    Button("البحث في المصحف") { showSearch = true }
+                    Button(textMode ? "عرض صور المصحف" : "عرض نص الصفحة") { textMode.toggle() }
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Theme.gold)
+                        .frame(width: 28, height: 30)
+                }
+
+                Button { toggleBookmark() } label: {
+                    Image(systemName: isBookmarked ? "bookmark.fill" : "bookmark")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(Theme.gold)
+                        .frame(width: 28, height: 30)
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 10)
+            .padding(.bottom, 6)
+
+            Rectangle()
+                .fill(Theme.gold.opacity(0.22))
+                .frame(height: 1)
+                .padding(.horizontal, 10)
+        }
+        .padding(.top, 4)
+        .background(
+            LinearGradient(colors: [Theme.paper, Theme.paper.opacity(0.90), Theme.paper.opacity(0)],
+                           startPoint: .top,
+                           endPoint: .bottom)
+                .ignoresSafeArea(edges: .top)
         )
     }
 
-    private var footer: some View {
+    private var footerOverlay: some View {
         HStack(spacing: 10) {
             Button {
                 goToPage(pageNumber - 1)
@@ -192,9 +237,7 @@ struct QuranReaderView: View {
             .foregroundStyle(Theme.gold)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
-            .overlay(
-                Capsule().stroke(Theme.gold.opacity(0.35), lineWidth: 1)
-            )
+            .overlay(Capsule().stroke(Theme.gold.opacity(0.35), lineWidth: 1))
 
             Spacer(minLength: 0)
 
@@ -219,9 +262,15 @@ struct QuranReaderView: View {
             .buttonStyle(.plain)
             .disabled(pageNumber >= totalPages)
         }
-        .padding(.horizontal, 14)
-        .padding(.top, 6)
-        .padding(.bottom, 10)
+        .padding(.horizontal, 12)
+        .padding(.top, 8)
+        .padding(.bottom, 8)
+        .background(
+            LinearGradient(colors: [Theme.paper.opacity(0), Theme.paper.opacity(0.92), Theme.paper],
+                           startPoint: .top,
+                           endPoint: .bottom)
+                .ignoresSafeArea(edges: .bottom)
+        )
     }
 
     // MARK: - State helpers
@@ -277,6 +326,10 @@ struct QuranReaderView: View {
         guard target != pageNumber else { return }
         withAnimation(.easeInOut(duration: 0.22)) {
             pageNumber = target
+            zoom = 1
+            lastZoom = 1
+            pan = .zero
+            lastPan = .zero
         }
         quran.markRead(page: target)
         images.load(page: target)

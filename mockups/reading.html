@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face { font-family:'Plex'; src:url('../Sakinah/Resources/IBMPlexSansArabic-Regular.ttf'); font-weight:400; }
+@font-face { font-family:'Plex'; src:url('../Sakinah/Resources/IBMPlexSansArabic-Medium.ttf'); font-weight:500; }
+@font-face { font-family:'Plex'; src:url('../Sakinah/Resources/IBMPlexSansArabic-SemiBold.ttf'); font-weight:600; }
+@font-face { font-family:'Plex'; src:url('../Sakinah/Resources/IBMPlexSansArabic-Bold.ttf'); font-weight:700; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { width:390px; height:844px; overflow:hidden; direction:rtl; }
+body { font-family:'Plex',sans-serif; background:#FBF6E7; }
+.screen { position:relative; width:390px; height:844px; overflow:hidden; background:#FBF6E7; color:#2A2118; }
+.page { position:absolute; inset:0; overflow:hidden; display:flex; align-items:center; }
+.page img { width:110%; margin-left:-5%; display:block; }
+.hdr { position:absolute; top:0; left:0; right:0; padding:40px 10px 6px 10px;
+  background:linear-gradient(180deg,#FBF6E7 0%,#FBF6E7 78%,rgba(251,246,231,0) 100%); }
+.row { display:flex; align-items:center; gap:10px; }
+.gold { color:#A8802C; }
+.divider { height:1px; background:rgba(168,128,44,.22); margin:6px 10px 0 10px; }
+.ftr { position:absolute; bottom:0; left:0; right:0; padding:10px 12px 92px 12px;
+  background:linear-gradient(0deg,#FBF6E7 0%,#FBF6E7 55%,rgba(251,246,231,0) 100%); }
+.pill { border:1px solid rgba(168,128,44,.35); border-radius:20px; padding:4px 10px; font-size:10px; font-weight:500; }
+.tabbar { position:absolute; bottom:0; left:0; right:0; height:76px; display:flex; align-items:flex-start; padding-top:10px;
+  background:rgba(251,246,234,.62); backdrop-filter:blur(26px) saturate(180%); -webkit-backdrop-filter:blur(26px) saturate(180%);
+  border-top:1px solid rgba(255,255,255,.55); box-shadow:0 -8px 24px rgba(0,0,0,.06); }
+.tabbar div { flex:1; text-align:center; font-size:10px; color:#8A948C; }
+.tabbar div.on { color:#A8802C; font-weight:600; }
+.tabbar span { display:block; font-size:17px; margin-bottom:3px; }
+</style></head><body>
+<div class="screen">
+  <div class="page"><img src="page182.webp" alt=""></div>
+  <div class="hdr">
+    <div class="row">
+      <div class="gold" style="font-size:13px">▦</div>
+      <div style="font-size:15px;font-weight:600">سورة الأنفال</div>
+      <div style="flex:1"></div>
+      <div class="gold" style="font-size:12px;font-weight:500">الجزء ١٠</div>
+      <div class="gold" style="font-size:13px">⋯</div>
+      <div class="gold" style="font-size:14px">⚑</div>
+    </div>
+    <div class="divider"></div>
+  </div>
+  <div class="ftr">
+    <div class="row">
+      <div class="gold" style="font-size:12px;font-weight:700">‹</div>
+      <div class="gold pill">◈ الحزب ١٩</div>
+      <div style="flex:1"></div>
+      <div class="gold" style="font-size:11px;font-weight:600">١٨٢</div>
+      <div style="flex:1"></div>
+      <div style="color:#8A948C;font-size:9px">١٨٢ / ٦٠٤</div>
+      <div class="gold" style="font-size:12px;font-weight:700">›</div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div><span>⌂</span>الرئيسية</div><div class="on"><span>▭</span>المصحف</div><div><span>✦</span>الأذكار</div><div><span>➤</span>القبلة</div><div><span>◎</span>المسبحة</div>
+  </div>
+</div>
+</body></html>

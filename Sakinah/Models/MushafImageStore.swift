@@ -11,6 +11,7 @@ final class MushafImageStore: ObservableObject {
     @Published private(set) var cachedCount: Int = 0
 
     private var memory: [Int: UIImage] = [:]
+    private var display: [Int: UIImage] = [:]
     private var inFlight: Set<Int> = []
 
     static let sourceBase = "https://cdn.jsdelivr.net/gh/Miftah-Fentaw/Quran-Images@main/webp/"
@@ -47,6 +48,21 @@ final class MushafImageStore: ObservableObject {
         guard let data = try? Data(contentsOf: url), let image = UIImage(data: data) else { return nil }
         memory[page] = image
         return image
+    }
+
+    /// The page cropped to its printed margins so the text block can span the
+    /// full screen width. Insets are measured from the source pages: ink starts
+    /// at ~1.5% top, ~5.5-6% left/right and ends ~3% from the bottom.
+    func displayImage(page: Int) -> UIImage? {
+        if let cached = display[page] { return cached }
+        guard let image = cachedImage(page: page), let cg = image.cgImage else { return nil }
+        let w = CGFloat(cg.width)
+        let h = CGFloat(cg.height)
+        let rect = CGRect(x: w * 0.045, y: h * 0.01, width: w * 0.91, height: h * 0.97)
+        guard let cropped = cg.cropping(to: rect) else { return image }
+        let result = UIImage(cgImage: cropped, scale: image.scale, orientation: image.imageOrientation)
+        display[page] = result
+        return result
     }
 
     func isLoading(page: Int) -> Bool { loadingPages.contains(page) }

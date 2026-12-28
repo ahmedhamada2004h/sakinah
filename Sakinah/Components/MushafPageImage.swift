@@ -8,7 +8,7 @@ struct MushafPageImage: View {
 
     var body: some View {
         Group {
-            if let image = store.cachedImage(page: page) {
+            if let image = store.displayImage(page: page) {
                 Image(uiImage: image)
                     .resizable()
                     .interpolation(.high)
