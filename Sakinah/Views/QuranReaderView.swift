@@ -8,8 +8,7 @@ struct QuranReaderView: View {
     @State private var pageNumber: Int = 1
     @State private var showIndex = false
     @State private var showSearch = false
-    @State private var fontSize: CGFloat = 24
-    @State private var bookmarkedPage: Int = 0
+    @State private var manualFontSize: CGFloat? = nil
     @State private var zoom: CGFloat = 1
     @State private var lastZoom: CGFloat = 1
     @State private var pan: CGSize = .zero
@@ -30,9 +29,9 @@ struct QuranReaderView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showIndex) {
-                SurahIndexView { page in
+                SurahIndexView { target in
                     showIndex = false
-                    goToPage(page)
+                    goToPage(target.page)
                 }
             }
             .sheet(isPresented: $showSearch) {
@@ -44,7 +43,6 @@ struct QuranReaderView: View {
             .onAppear {
                 guard quran.isLoaded else { return }
                 pageNumber = quran.lastReadPage
-                bookmarkedPage = Store.int("bookmarkPage", default: 0)
                 images.load(page: pageNumber)
                 images.prefetch(pageNumber + 1)
             }
@@ -58,7 +56,7 @@ struct QuranReaderView: View {
         }
     }
 
-    // MARK: - Mode: printed mushaf pages
+    // MARK: - Mode 1: printed mushaf pages
 
     private var mushafMode: some View {
         VStack(spacing: 0) {
@@ -114,7 +112,7 @@ struct QuranReaderView: View {
                 readerMenu
 
                 Button { toggleBookmark() } label: {
-                    Image(systemName: isBookmarked ? "bookmark.fill" : "bookmark")
+                    Image(systemName: isBookmarkedNow ? "bookmark.fill" : "bookmark")
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(Theme.gold)
                         .frame(width: 28, height: 26)
@@ -125,7 +123,7 @@ struct QuranReaderView: View {
 
             HStack(spacing: 8) {
                 Ornament(width: 34)
-                Text("سورة \(surahNameForHeader)")
+                Text("سورة \(mushafSurahName)")
                     .font(Typo.semibold(12))
                     .foregroundStyle(Theme.gold)
                 Ornament(width: 34)
@@ -189,27 +187,54 @@ struct QuranReaderView: View {
         .padding(.bottom, 76)
     }
 
-    // MARK: - Mode: phone-shaped reading page
-
-    private var readingMode: some View {
-        VStack(spacing: 0) {
-            readingHeader
-            ScrollView(showsIndicators: false) {
+    private var fallbackText: some View {
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: 6) {
+                Text("تعذّر تحميل صورة الصفحة — عرض نصي")
+                    .font(Typo.regular(10))
+                    .foregroundStyle(Theme.inkFaint)
+                    .padding(.top, 8)
                 if let page = quran.page(pageNumber) {
-                    MushafPageText(page: page,
+                    MushafPageText(ayahs: page.ayahs,
                                    surahs: surahMap,
                                    basmala: basmalaText,
-                                   fontSize: fontSize,
-                                   lineSpacing: fontSize * 0.75,
+                                   fontSize: 22,
+                                   lineSpacing: 10,
                                    textColor: UIColor(Theme.ink),
                                    accentColor: UIColor(Theme.gold))
                         .frame(maxWidth: .infinity)
                         .padding(.horizontal, 14)
-                        .padding(.top, 6)
-                        .padding(.bottom, 96)
                 }
             }
-            .simultaneousGesture(swipeOrPanGesture)
+            .padding(.bottom, 90)
+        }
+    }
+
+    // MARK: - Mode 2: one reading page, fitted to the screen
+
+    private var readingMode: some View {
+        VStack(spacing: 0) {
+            readingHeader
+            GeometryReader { geo in
+                let fit = fitFor(width: geo.size.width - 28, height: geo.size.height - 12)
+                Group {
+                    if let page = quran.page(pageNumber) {
+                        MushafPageText(ayahs: page.ayahs,
+                                       surahs: surahMap,
+                                       basmala: basmalaText,
+                                       fontSize: fit.size,
+                                       lineSpacing: fit.spacing,
+                                       textColor: UIColor(Theme.ink),
+                                       accentColor: UIColor(Theme.gold))
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 6)
+                .frame(width: geo.size.width, height: geo.size.height, alignment: .center)
+                .contentShape(Rectangle())
+                .simultaneousGesture(swipeOrPanGesture)
+            }
         }
         .ignoresSafeArea(edges: .bottom)
     }
@@ -225,7 +250,7 @@ struct QuranReaderView: View {
                 }
                 .buttonStyle(.plain)
 
-                Text("سورة \(surahNameForHeader)")
+                Text("سورة \(mushafSurahName)")
                     .font(Typo.semibold(14))
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
@@ -239,7 +264,7 @@ struct QuranReaderView: View {
                 readerMenu
 
                 Button { toggleBookmark() } label: {
-                    Image(systemName: isBookmarked ? "bookmark.fill" : "bookmark")
+                    Image(systemName: isBookmarkedNow ? "bookmark.fill" : "bookmark")
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(Theme.gold)
                         .frame(width: 28, height: 26)
@@ -254,7 +279,7 @@ struct QuranReaderView: View {
                 .padding(.horizontal, 12)
 
             HStack {
-                Text("الحزب \(ArabicNum.string(currentHizb)) · صفحة \(ArabicNum.string(pageNumber))")
+                Text("الحزب \(ArabicNum.string(currentHizb))")
                     .font(Typo.regular(9))
                     .foregroundStyle(Theme.inkFaint)
                 Spacer(minLength: 0)
@@ -269,18 +294,40 @@ struct QuranReaderView: View {
         .padding(.bottom, 4)
     }
 
+    private func fitFor(width: CGFloat, height: CGFloat) -> (size: CGFloat, spacing: CGFloat) {
+        guard let page = quran.page(pageNumber) else { return (22, 8) }
+        if let manual = manualFontSize {
+            return (manual, manual * 0.8)
+        }
+        return MushafPageFitter.fitted(ayahs: page.ayahs,
+                                       surahs: surahMap,
+                                       basmala: basmalaText,
+                                       width: width,
+                                       height: height)
+    }
+
     // MARK: - Shared controls
 
     private var readerMenu: some View {
         Menu {
-            Button("تكبير الخط") { fontSize = min(40, fontSize + 2) }
-            Button("تصغير الخط") { fontSize = max(17, fontSize - 2) }
+            Button("تكبير الخط") {
+                let current = manualFontSize ?? 24
+                manualFontSize = min(40, current + 2)
+            }
+            Button("تصغير الخط") {
+                let current = manualFontSize ?? 24
+                manualFontSize = max(17, current - 2)
+            }
+            Button("الحجم التلقائي") { manualFontSize = nil }
             Divider()
             Button("وضع المصحف (صور الصفحات)") { settings.readingMode = .mushaf }
-            Button("وضع القراءة (نص مطابق لعرض الشاشة)") { settings.readingMode = .text }
+            Button("وضع القراءة (صفحة كاملة)") { settings.readingMode = .text }
             Divider()
             Button("البحث في المصحف") { showSearch = true }
             Button("فهرس السور والأجزاء") { showIndex = true }
+            if !bookmarkKey.isEmpty {
+                Button("الانتقال إلى العلامة") { jumpToBookmark() }
+            }
         } label: {
             Image(systemName: "ellipsis")
                 .font(.system(size: 13, weight: .semibold))
@@ -289,30 +336,73 @@ struct QuranReaderView: View {
         }
     }
 
-    private var fallbackText: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(spacing: 6) {
-                Text("تعذّر تحميل صورة الصفحة — عرض نصي")
-                    .font(Typo.regular(10))
-                    .foregroundStyle(Theme.inkFaint)
-                    .padding(.top, 8)
-                if let page = quran.page(pageNumber) {
-                    MushafPageText(page: page,
-                                   surahs: surahMap,
-                                   basmala: basmalaText,
-                                   fontSize: fontSize,
-                                   lineSpacing: fontSize * 0.55,
-                                   textColor: UIColor(Theme.ink),
-                                   accentColor: UIColor(Theme.gold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.horizontal, 14)
-                }
-            }
-            .padding(.bottom, 90)
-        }
+    // MARK: - Bookmark
+
+    private var bookmarkKey: String {
+        Store.string("bookmarkAyah") ?? ""
     }
 
-    // MARK: - Gestures
+    private var isBookmarkedNow: Bool {
+        let key = bookmarkKey
+        guard !key.isEmpty else { return false }
+        return pageForAyahKey(key) == pageNumber
+    }
+
+    private func toggleBookmark() {
+        if isBookmarkedNow {
+            Store.set(nil, for: "bookmarkAyah")
+        } else if let ayah = quran.firstAyah(onPage: pageNumber) {
+            Store.set(QuranStore.key(ayah), for: "bookmarkAyah")
+        }
+        Haptics.bump()
+    }
+
+    private func jumpToBookmark() {
+        let key = bookmarkKey
+        guard !key.isEmpty, let page = pageForAyahKey(key) else { return }
+        goToPage(page)
+    }
+
+    private func pageForAyahKey(_ key: String) -> Int? {
+        let parts = key.split(separator: ":")
+        guard parts.count == 2, let surah = Int(parts[0]), let ayah = Int(parts[1]) else { return nil }
+        return quran.pageNumber(surah: surah, ayah: ayah)
+    }
+
+    // MARK: - Display helpers
+
+    private var mushafSurahName: String {
+        guard let page = quran.page(pageNumber) else { return "المصحف" }
+        if let starting = page.surahs.first {
+            return quran.surahName(starting)
+        }
+        if let first = page.ayahs.first {
+            return quran.surahName(first.s)
+        }
+        return "المصحف"
+    }
+
+    private var currentJuz: Int {
+        quran.page(pageNumber)?.juz ?? 1
+    }
+
+    private var currentHizb: Int {
+        quran.page(pageNumber)?.h ?? 1
+    }
+
+    private var surahMap: [Int: SurahMeta] {
+        var map: [Int: SurahMeta] = [:]
+        for surah in quran.surahs {
+            map[surah.n] = surah
+        }
+        return map
+    }
+
+    private var basmalaText: String {
+        quran.ayah(surah: 1, ayah: 1)?.t ?? ""
+    }
+
+    // MARK: - Gestures and paging
 
     private var zoomGesture: some Gesture {
         MagnificationGesture()
@@ -350,54 +440,6 @@ struct QuranReaderView: View {
                     goToPage(pageNumber - 1)
                 }
             }
-    }
-
-    // MARK: - State helpers
-
-    private var isBookmarked: Bool {
-        bookmarkedPage == pageNumber
-    }
-
-    private func toggleBookmark() {
-        if isBookmarked {
-            bookmarkedPage = 0
-            Store.set(0, for: "bookmarkPage")
-        } else {
-            bookmarkedPage = pageNumber
-            Store.set(pageNumber, for: "bookmarkPage")
-        }
-        Haptics.bump()
-    }
-
-    private var surahNameForHeader: String {
-        guard let page = quran.page(pageNumber) else { return "المصحف" }
-        if let starting = page.surahs.first {
-            return quran.surahName(starting)
-        }
-        if let first = page.ayahs.first {
-            return quran.surahName(first.s)
-        }
-        return "المصحف"
-    }
-
-    private var currentJuz: Int {
-        quran.page(pageNumber)?.juz ?? 1
-    }
-
-    private var currentHizb: Int {
-        quran.page(pageNumber)?.h ?? 1
-    }
-
-    private var surahMap: [Int: SurahMeta] {
-        var map: [Int: SurahMeta] = [:]
-        for surah in quran.surahs {
-            map[surah.n] = surah
-        }
-        return map
-    }
-
-    private var basmalaText: String {
-        quran.ayah(surah: 1, ayah: 1)?.t ?? ""
     }
 
     private func goToPage(_ number: Int) {

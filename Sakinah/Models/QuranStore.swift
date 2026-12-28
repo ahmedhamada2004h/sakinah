@@ -6,6 +6,7 @@ final class QuranStore: ObservableObject {
     @Published private(set) var surahs: [SurahMeta] = []
     @Published private(set) var meta: QuranMeta?
     @Published private(set) var isLoaded = false
+    @Published private(set) var flatAyahs: [Ayah] = []
     @Published var lastReadPage: Int
 
     private var pageByAyah: [String: Int] = [:]
@@ -35,6 +36,12 @@ final class QuranStore: ObservableObject {
             }
         }
         pageByAyah = map
+        var flat: [Ayah] = []
+        flat.reserveCapacity(6236)
+        for page in file.pages {
+            flat.append(contentsOf: page.ayahs)
+        }
+        flatAyahs = flat
         isLoaded = true
     }
 
@@ -59,6 +66,16 @@ final class QuranStore: ObservableObject {
         guard let page = page(pageNumber(surah: surah, ayah: ayah)) else { return nil }
         return page.ayahs.first { $0.s == surah && $0.a == ayah }
     }
+
+    func firstAyah(onPage pageNumber: Int) -> Ayah? {
+        page(pageNumber)?.ayahs.first
+    }
+
+    func pageOfAyah(_ ayah: Ayah) -> Int {
+        pageByAyah[ayah.id] ?? 1
+    }
+
+    static func key(_ ayah: Ayah) -> String { "\(ayah.s):\(ayah.a)" }
 
     func markRead(page: Int) {
         guard page >= 1, page <= 604 else { return }

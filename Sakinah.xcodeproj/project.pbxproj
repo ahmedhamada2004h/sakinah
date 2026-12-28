@@ -19,6 +19,7 @@
 		3BDEB27B36A6640B5573A835 /* AdhkarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A7FE4F5D2DEC236B8252FB /* AdhkarStore.swift */; };
 		2BE1016466110F4101455877 /* LocationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89253FB1D6D6FE14DF84CA5C /* LocationProvider.swift */; };
 		E617D453778DC5592DDCF6D5 /* MushafImageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 914CC032213A53302BB32C7F /* MushafImageStore.swift */; };
+		73E3786EA7640C7F83A0C79C /* MushafPageFitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4385976CC8137652AB369B0F /* MushafPageFitter.swift */; };
 		BDF18D3EDB7FD33A4B17681D /* PrayerCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33F93FD38553F8CAA124308E /* PrayerCalculator.swift */; };
 		9CB448829FE62D8BFE6A2399 /* PrayerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8403DC6DEE32A0D5ABB81CC1 /* PrayerService.swift */; };
 		A07A1FD2B122DB676F9167C7 /* QiblaProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AB7AD931DE9364890512EEB /* QiblaProvider.swift */; };
@@ -39,6 +40,7 @@
 		6F2E00E9EE4D136AA27CCA23 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70ACF14F2BE515F297BE8A4A /* Components.swift */; };
 		01203BE5CB4DA2D30CB8863B /* MushafPageImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D22CD041DE25C5F235C432C /* MushafPageImage.swift */; };
 		D564FECE3758DE24E49F7CCA /* MushafPageText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82200D9F464DFE273D8D0B35 /* MushafPageText.swift */; };
+		D4A00DBB94EB178897501E48 /* MushafPageTextBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 140F630D1E0B284366B19329 /* MushafPageTextBuilder.swift */; };
 		D2FC22AEAD2AA47A0F6DEC13 /* AmiriQuran.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1C27D5ACE9682798FA37DAA /* AmiriQuran.ttf */; };
 		42F52FF3911FF70B2977E7E9 /* IBMPlexSansArabic-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FDC12709DDC5FCED5D00D648 /* IBMPlexSansArabic-Bold.ttf */; };
 		47187B805D769DC4C46BF277 /* IBMPlexSansArabic-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F93338EFC847790BEE47275E /* IBMPlexSansArabic-Medium.ttf */; };
@@ -67,6 +69,7 @@
 		05A7FE4F5D2DEC236B8252FB /* AdhkarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdhkarStore.swift; sourceTree = "<group>"; };
 		89253FB1D6D6FE14DF84CA5C /* LocationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationProvider.swift; sourceTree = "<group>"; };
 		914CC032213A53302BB32C7F /* MushafImageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafImageStore.swift; sourceTree = "<group>"; };
+		4385976CC8137652AB369B0F /* MushafPageFitter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafPageFitter.swift; sourceTree = "<group>"; };
 		33F93FD38553F8CAA124308E /* PrayerCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerCalculator.swift; sourceTree = "<group>"; };
 		8403DC6DEE32A0D5ABB81CC1 /* PrayerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerService.swift; sourceTree = "<group>"; };
 		4AB7AD931DE9364890512EEB /* QiblaProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiblaProvider.swift; sourceTree = "<group>"; };
@@ -87,6 +90,7 @@
 		70ACF14F2BE515F297BE8A4A /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		9D22CD041DE25C5F235C432C /* MushafPageImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafPageImage.swift; sourceTree = "<group>"; };
 		82200D9F464DFE273D8D0B35 /* MushafPageText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafPageText.swift; sourceTree = "<group>"; };
+		140F630D1E0B284366B19329 /* MushafPageTextBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafPageTextBuilder.swift; sourceTree = "<group>"; };
 		A1C27D5ACE9682798FA37DAA /* AmiriQuran.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = AmiriQuran.ttf; sourceTree = "<group>"; };
 		FDC12709DDC5FCED5D00D648 /* IBMPlexSansArabic-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexSansArabic-Bold.ttf"; sourceTree = "<group>"; };
 		F93338EFC847790BEE47275E /* IBMPlexSansArabic-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexSansArabic-Medium.ttf"; sourceTree = "<group>"; };
@@ -165,6 +169,7 @@
 				05A7FE4F5D2DEC236B8252FB /* AdhkarStore.swift */,
 				89253FB1D6D6FE14DF84CA5C /* LocationProvider.swift */,
 				914CC032213A53302BB32C7F /* MushafImageStore.swift */,
+				4385976CC8137652AB369B0F /* MushafPageFitter.swift */,
 				33F93FD38553F8CAA124308E /* PrayerCalculator.swift */,
 				8403DC6DEE32A0D5ABB81CC1 /* PrayerService.swift */,
 				4AB7AD931DE9364890512EEB /* QiblaProvider.swift */,
@@ -199,6 +204,7 @@
 				70ACF14F2BE515F297BE8A4A /* Components.swift */,
 				9D22CD041DE25C5F235C432C /* MushafPageImage.swift */,
 				82200D9F464DFE273D8D0B35 /* MushafPageText.swift */,
+				140F630D1E0B284366B19329 /* MushafPageTextBuilder.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -322,6 +328,7 @@
 				3BDEB27B36A6640B5573A835,
 				2BE1016466110F4101455877,
 				E617D453778DC5592DDCF6D5,
+				73E3786EA7640C7F83A0C79C,
 				BDF18D3EDB7FD33A4B17681D,
 				9CB448829FE62D8BFE6A2399,
 				A07A1FD2B122DB676F9167C7,
@@ -342,6 +349,7 @@
 				6F2E00E9EE4D136AA27CCA23,
 				01203BE5CB4DA2D30CB8863B,
 				D564FECE3758DE24E49F7CCA,
+				D4A00DBB94EB178897501E48,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

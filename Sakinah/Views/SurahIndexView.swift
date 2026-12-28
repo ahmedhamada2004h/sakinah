@@ -1,10 +1,16 @@
 import SwiftUI
 
+struct IndexTarget: Equatable {
+    let page: Int
+    let surah: Int
+    let ayah: Int
+}
+
 struct SurahIndexView: View {
     @EnvironmentObject private var quran: QuranStore
     @Environment(\.dismiss) private var dismiss
 
-    let onSelectPage: (Int) -> Void
+    let onSelect: (IndexTarget) -> Void
 
     @State private var mode: Int = 0
 
@@ -44,7 +50,7 @@ struct SurahIndexView: View {
             LazyVStack(spacing: 8) {
                 ForEach(quran.surahs) { surah in
                     Button {
-                        onSelectPage(surah.page)
+                        onSelect(IndexTarget(page: surah.page, surah: surah.n, ayah: 1))
                     } label: {
                         HStack(spacing: 12) {
                             ZStack {
@@ -88,7 +94,7 @@ struct SurahIndexView: View {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 90), spacing: 10)], spacing: 10) {
                 ForEach(1...30, id: \.self) { juz in
                     Button {
-                        onSelectPage(juzPage(juz))
+                        onSelect(IndexTarget(page: juzPage(juz), surah: 0, ayah: 0))
                     } label: {
                         VStack(spacing: 4) {
                             Text("الجزء \(ArabicNum.string(juz))")
