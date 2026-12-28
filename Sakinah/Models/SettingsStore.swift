@@ -25,6 +25,27 @@ enum Appearance: String, CaseIterable, Identifiable {
     }
 }
 
+enum ReadingMode: String, CaseIterable, Identifiable {
+    case mushaf
+    case text
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .mushaf: return "المصحف"
+        case .text: return "قراءة"
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .mushaf: return "صور صفحات المصحف المطبوع"
+        case .text: return "نص تنزيل tanzil.net في صفحة بعرض الشاشة"
+        }
+    }
+}
+
 final class SettingsStore: ObservableObject {
     @Published var method: CalculationMethod {
         didSet { Store.set(method.rawValue, for: "prayerMethod") }
@@ -44,6 +65,9 @@ final class SettingsStore: ObservableObject {
     @Published var appearance: Appearance {
         didSet { Store.set(appearance.rawValue, for: "appearance") }
     }
+    @Published var readingMode: ReadingMode {
+        didSet { Store.set(readingMode.rawValue, for: "readingMode") }
+    }
     @Published var manualLatitude: Double? {
         didSet { Store.set(manualLatitude ?? 0, for: "manualLat") }
     }
@@ -62,6 +86,7 @@ final class SettingsStore: ObservableObject {
         notificationsEnabled = Store.bool("notificationsEnabled", default: false)
         hapticsEnabled = Store.bool("hapticsEnabled", default: true)
         appearance = Store.string("appearance").flatMap { Appearance(rawValue: $0) } ?? .system
+        readingMode = Store.string("readingMode").flatMap { ReadingMode(rawValue: $0) } ?? .mushaf
 
         let lat = Store.double("manualLat")
         let lon = Store.double("manualLon")

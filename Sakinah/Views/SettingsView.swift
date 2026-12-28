@@ -34,6 +34,7 @@ struct SettingsView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 16) {
                         appearanceCard
+                        readingCard
                         locationCard
                         prayerCard
                         behaviourCard
@@ -67,6 +68,24 @@ struct SettingsView: View {
                 }
             }
             .pickerStyle(.segmented)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+    }
+
+    private var readingCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader(title: "وضع القراءة", subtitle: settings.readingMode.subtitle)
+            Picker("", selection: $settings.readingMode) {
+                ForEach(ReadingMode.allCases) { mode in
+                    Text(mode.title).tag(mode)
+                }
+            }
+            .pickerStyle(.segmented)
+            Text("المصحف: صور صفحات المصحف المطبوع. قراءة: النص نفسه معاد تنسيقه ليملأ الشاشة.")
+                .font(Typo.regular(10))
+                .foregroundStyle(Theme.inkFaint)
+                .lineSpacing(3)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
@@ -209,6 +228,7 @@ struct SettingsView: View {
             SectionHeader(title: "عن التطبيق", subtitle: "سكينة — الإصدار ١.٠")
             sourceLine("نص القرآن", "تنزيل عثماني من tanzil.net (مع علامات الوقف)، ٦٢٣٦ آية.")
             sourceLine("ترقيم الصفحات", "المصحف المدني ٦٠٤ صفحة، من api.alquran.cloud.")
+            sourceLine("وضع القراءة", "النص هو تنزيل tanzil.net العثماني نفسه، معاد تنسيقه ليملأ الشاشة؛ لم يُكتب أو يُعاد صياغة أي حرف في التطبيق.")
             sourceLine("الأذكار", "حصن المسلم للشيخ سعيد بن علي بن وهف القحطاني، عدّاد لكل ذكر.")
             sourceLine("صوت الأذان", "تسجيل أذان من مصر، ملكية عامة (Public Domain Mark 1.0) عبر archive.org.")
             sourceLine("الخطوط", "Amiri Quran و IBM Plex Sans Arabic، رخصة OFL.")
