@@ -231,7 +231,8 @@ struct SettingsView: View {
             sourceLine("وضع القراءة", "النص هو تنزيل tanzil.net العثماني نفسه، معاد تنسيقه ليملأ الشاشة؛ لم يُكتب أو يُعاد صياغة أي حرف في التطبيق.")
             sourceLine("الأذكار", "حصن المسلم للشيخ سعيد بن علي بن وهف القحطاني، عدّاد لكل ذكر.")
             sourceLine("صوت الأذان", "تسجيل أذان من مصر، ملكية عامة (Public Domain Mark 1.0) عبر archive.org.")
-            sourceLine("الخطوط", "Amiri Quran و IBM Plex Sans Arabic، رخصة OFL.")
+            sourceLine("خط المصحف", "KFGQPC Uthmanic Script HAFS من مجمع الملك فهد لطباعة المصحف الشريف، وهو الخط الذي يُطبع به مصحف المدينة؛ يُستخدم بترخيص المجمع (استخدام وتوزيع مجاني دون تعديل). والخط الاحتياطي Amiri Quran برخصة OFL.")
+            sourceLine("واجهة التطبيق", "IBM Plex Sans Arabic، رخصة OFL.")
             sourceLine("مواقيت الصلاة", "حساب فلكي على الجهاز بطريقة الهيئة المصرية العامة للمساحة.")
         }
         .frame(maxWidth: .infinity, alignment: .leading)

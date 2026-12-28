@@ -4,6 +4,7 @@ import UIKit
 
 enum AppFonts {
     static let resourceNames = [
+        "UthmanicHafs",
         "AmiriQuran",
         "IBMPlexSansArabic-Regular",
         "IBMPlexSansArabic-Medium",
@@ -37,6 +38,9 @@ enum Typo {
     static let uiFontNameSemibold = "IBMPlexSansArabic-SemiBold"
     static let uiFontNameBold = "IBMPlexSansArabic-Bold"
     static let quranFontName = "AmiriQuran-Regular"
+    /// KFGQPC Uthmanic Script HAFS — the face the Madinah mushaf is printed with.
+    static let hafsFontName = "KFGQPCUthmanicScriptHAFS"
+    static let hafsFile = "UthmanicHafs"
 }
 
 extension View {

@@ -48,6 +48,8 @@
 		A0EB6E1AC467ABC683857779 /* IBMPlexSansArabic-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 37EA59F859764962A6BB4BAD /* IBMPlexSansArabic-SemiBold.ttf */; };
 		7395FAB41B65CC1A06820D91 /* OFL-Amiri.txt in Resources */ = {isa = PBXBuildFile; fileRef = FCC4CB630FFA0474B27ECB6F /* OFL-Amiri.txt */; };
 		11B9E4EC67E98493CF15FA2C /* OFL-IBMPlexSansArabic.txt in Resources */ = {isa = PBXBuildFile; fileRef = B53F85775D92E346D7F96794 /* OFL-IBMPlexSansArabic.txt */; };
+		58DE7D1270AEC489B1596293 /* OFL-KFGQPC-HAFS-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 4EDFBFF2929A6D37E5583880 /* OFL-KFGQPC-HAFS-LICENSE.txt */; };
+		1D937438DAD04ADA39E69D74 /* UthmanicHafs.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9F34B6372CAAA2E428E7C4BA /* UthmanicHafs.ttf */; };
 		37FCE52EF8EC59542D95669B /* adhan_full.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FA0FFBD77B20CFE4E41B41DC /* adhan_full.m4a */; };
 		530564F65F87CE602DA9FF37 /* adhan_notify.caf in Resources */ = {isa = PBXBuildFile; fileRef = 057A81023FB1DAFC6AC40B51 /* adhan_notify.caf */; };
 		10D189A30BEEBCF6A739F972 /* adhkar.json in Resources */ = {isa = PBXBuildFile; fileRef = 29C674ADF3A920ED40234076 /* adhkar.json */; };
@@ -98,6 +100,8 @@
 		37EA59F859764962A6BB4BAD /* IBMPlexSansArabic-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexSansArabic-SemiBold.ttf"; sourceTree = "<group>"; };
 		FCC4CB630FFA0474B27ECB6F /* OFL-Amiri.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-Amiri.txt"; sourceTree = "<group>"; };
 		B53F85775D92E346D7F96794 /* OFL-IBMPlexSansArabic.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-IBMPlexSansArabic.txt"; sourceTree = "<group>"; };
+		4EDFBFF2929A6D37E5583880 /* OFL-KFGQPC-HAFS-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-KFGQPC-HAFS-LICENSE.txt"; sourceTree = "<group>"; };
+		9F34B6372CAAA2E428E7C4BA /* UthmanicHafs.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = UthmanicHafs.ttf; sourceTree = "<group>"; };
 		FA0FFBD77B20CFE4E41B41DC /* adhan_full.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = adhan_full.m4a; sourceTree = "<group>"; };
 		057A81023FB1DAFC6AC40B51 /* adhan_notify.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = adhan_notify.caf; sourceTree = "<group>"; };
 		29C674ADF3A920ED40234076 /* adhkar.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = adhkar.json; sourceTree = "<group>"; };
@@ -219,6 +223,8 @@
 				37EA59F859764962A6BB4BAD /* IBMPlexSansArabic-SemiBold.ttf */,
 				FCC4CB630FFA0474B27ECB6F /* OFL-Amiri.txt */,
 				B53F85775D92E346D7F96794 /* OFL-IBMPlexSansArabic.txt */,
+				4EDFBFF2929A6D37E5583880 /* OFL-KFGQPC-HAFS-LICENSE.txt */,
+				9F34B6372CAAA2E428E7C4BA /* UthmanicHafs.ttf */,
 				FA0FFBD77B20CFE4E41B41DC /* adhan_full.m4a */,
 				057A81023FB1DAFC6AC40B51 /* adhan_notify.caf */,
 				29C674ADF3A920ED40234076 /* adhkar.json */,
@@ -301,6 +307,8 @@
 				A0EB6E1AC467ABC683857779,
 				7395FAB41B65CC1A06820D91,
 				11B9E4EC67E98493CF15FA2C,
+				58DE7D1270AEC489B1596293,
+				1D937438DAD04ADA39E69D74,
 				37FCE52EF8EC59542D95669B,
 				530564F65F87CE602DA9FF37,
 				10D189A30BEEBCF6A739F972,

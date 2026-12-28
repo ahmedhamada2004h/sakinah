@@ -2,7 +2,9 @@ import UIKit
 
 enum MushafPageTextBuilder {
     static func build(ayahs: [Ayah], surahs: [Int: SurahMeta], basmala: String, fontSize: CGFloat, lineSpacing: CGFloat, textColor: UIColor, accentColor: UIColor) -> NSAttributedString {
-        let body = UIFont(name: Typo.quranFontName, size: fontSize) ?? UIFont.systemFont(ofSize: fontSize)
+        let hafs = UIFont(name: Typo.hafsFontName, size: fontSize)
+        let amiri = UIFont(name: Typo.quranFontName, size: fontSize)
+        let body = hafs ?? amiri ?? UIFont.systemFont(ofSize: fontSize)
         let headerFont = UIFont(name: Typo.uiFontNameSemibold, size: max(11, fontSize * 0.62))
             ?? UIFont.boldSystemFont(ofSize: max(11, fontSize * 0.62))
 

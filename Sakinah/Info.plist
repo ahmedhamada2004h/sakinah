@@ -28,6 +28,7 @@
 	<string>نستخدم موقعك لحساب مواقيت الصلاة واتجاه القبلة على جهازك.</string>
 	<key>UIAppFonts</key>
 	<array>
+		<string>UthmanicHafs.ttf</string>
 		<string>AmiriQuran.ttf</string>
 		<string>IBMPlexSansArabic-Regular.ttf</string>
 		<string>IBMPlexSansArabic-Medium.ttf</string>

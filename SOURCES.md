@@ -68,7 +68,8 @@ munkar addition to the text.
 
 | Font | Use | Licence |
 | --- | --- | --- |
-| Amiri Quran 1.003 (https://github.com/aliftype/amiri) | Quran text | SIL Open Font License 1.1 (`OFL-Amiri.txt`) |
+| KFGQPC Uthmanic Script HAFS v0.09 (fonts.qurancomplex.gov.sa; WOFF2 distribution via alquran-foundation/qpc-fonts) | Reading-mode Quran text | KFGQPC Electronic End-User Licence: free to use, copy and distribute, unmodified; may not be sold or altered (`OFL-KFGQPC-HAFS-LICENSE.txt`) |
+| Amiri Quran 1.003 (https://github.com/aliftype/amiri) | Fallback for Quran text if the HAFS face is missing | SIL Open Font License 1.1 (`OFL-Amiri.txt`) |
 | IBM Plex Sans Arabic 1.101 (https://github.com/google/fonts) | Interface | SIL Open Font License 1.1 (`OFL-IBMPlexSansArabic.txt`) |
 
 ## 7. Prayer times
