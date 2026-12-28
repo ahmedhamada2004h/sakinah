@@ -1,0 +1,538 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		6C179B3B0D0E0DF8ECAB656E /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEDF35951FD325A3EE6EE301 /* RootView.swift */; };
+		87F5AFBF83DC7D63F3647767 /* SakinahApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 374E4B79D46C6B0C53A532BE /* SakinahApp.swift */; };
+		50C71036A918ED741BB683C6 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2D2988065F77FF6147D41D7 /* Extensions.swift */; };
+		61C5F050A4FE47A3555483E3 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3245C366CE75E2F682CF498 /* Haptics.swift */; };
+		5D423E760ABDC2C3F0962029 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA85D6DB5B56BA658134D54 /* Theme.swift */; };
+		8A16CF1E99361BB3E58D4F44 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77AEFCE258E10E7701931D1 /* Typography.swift */; };
+		18915FFCE8DA10F1EC99D0F5 /* AdhanPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CC9D982C7E2B839B4C8D6A4 /* AdhanPlayer.swift */; };
+		45DFB9BBBAB5BC65C4A2B74B /* AdhkarModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C288D1B352911EB0B7C682F9 /* AdhkarModels.swift */; };
+		3BDEB27B36A6640B5573A835 /* AdhkarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A7FE4F5D2DEC236B8252FB /* AdhkarStore.swift */; };
+		2BE1016466110F4101455877 /* LocationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89253FB1D6D6FE14DF84CA5C /* LocationProvider.swift */; };
+		BDF18D3EDB7FD33A4B17681D /* PrayerCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33F93FD38553F8CAA124308E /* PrayerCalculator.swift */; };
+		9CB448829FE62D8BFE6A2399 /* PrayerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8403DC6DEE32A0D5ABB81CC1 /* PrayerService.swift */; };
+		A07A1FD2B122DB676F9167C7 /* QiblaProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AB7AD931DE9364890512EEB /* QiblaProvider.swift */; };
+		488ACB5EA5BA4DD9E3528238 /* QuranModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C36432FC72188296A3F41EC5 /* QuranModels.swift */; };
+		3D1600E8BFC2E5165F613EE1 /* QuranStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EBCA11FE81697D570F970EE /* QuranStore.swift */; };
+		5DB98475B20E4808B7DB8EA8 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47104DEE20F4F892862F0015 /* SettingsStore.swift */; };
+		C5FE2AE202D2B32F2F33EF6A /* TasbihStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85831AF9CDBEB12CF84F1363 /* TasbihStore.swift */; };
+		38D5236B068CC36E49A602D1 /* AdhkarCategoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13BA3A71363F34FFDD96493 /* AdhkarCategoryView.swift */; };
+		04C220BE67074AAA1B68B50D /* AdhkarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDEAA8315A5454B522586CBC /* AdhkarView.swift */; };
+		F08D1203ADEFD0D61BB04A2C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6236200084692ECA81F09613 /* HomeView.swift */; };
+		D0551FF2892ABAA6B3BA573C /* PrayerTimesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ED480EF0BFB5684B38D1EF3 /* PrayerTimesView.swift */; };
+		09544F316984AED9A7CA25C7 /* QiblaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5069A6C20353DA46055727FA /* QiblaView.swift */; };
+		CEFAA7D7BD0C9368B060C5DD /* QuranReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 254D4F1463DA1E1FEA798F76 /* QuranReaderView.swift */; };
+		364487E00342B275A8B00335 /* QuranSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C286473A2A8BA163F986C26 /* QuranSearchView.swift */; };
+		092D124D97AF7F4032C62763 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 497A47BCFB102978A03D5643 /* SettingsView.swift */; };
+		8A4D00808156058C4FEAE592 /* SurahIndexView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C5E5F67BB4C580627FAF663 /* SurahIndexView.swift */; };
+		5136B87100D2E578A2AC10A7 /* TasbihView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F025692AD0C8C9493C409C8 /* TasbihView.swift */; };
+		6F2E00E9EE4D136AA27CCA23 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70ACF14F2BE515F297BE8A4A /* Components.swift */; };
+		D564FECE3758DE24E49F7CCA /* MushafPageText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82200D9F464DFE273D8D0B35 /* MushafPageText.swift */; };
+		D2FC22AEAD2AA47A0F6DEC13 /* AmiriQuran.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1C27D5ACE9682798FA37DAA /* AmiriQuran.ttf */; };
+		42F52FF3911FF70B2977E7E9 /* IBMPlexSansArabic-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FDC12709DDC5FCED5D00D648 /* IBMPlexSansArabic-Bold.ttf */; };
+		47187B805D769DC4C46BF277 /* IBMPlexSansArabic-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F93338EFC847790BEE47275E /* IBMPlexSansArabic-Medium.ttf */; };
+		1B6A481A5EA18FD2C6AC7FA4 /* IBMPlexSansArabic-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 43AC02D8D05D5F3196E56985 /* IBMPlexSansArabic-Regular.ttf */; };
+		A0EB6E1AC467ABC683857779 /* IBMPlexSansArabic-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 37EA59F859764962A6BB4BAD /* IBMPlexSansArabic-SemiBold.ttf */; };
+		7395FAB41B65CC1A06820D91 /* OFL-Amiri.txt in Resources */ = {isa = PBXBuildFile; fileRef = FCC4CB630FFA0474B27ECB6F /* OFL-Amiri.txt */; };
+		11B9E4EC67E98493CF15FA2C /* OFL-IBMPlexSansArabic.txt in Resources */ = {isa = PBXBuildFile; fileRef = B53F85775D92E346D7F96794 /* OFL-IBMPlexSansArabic.txt */; };
+		37FCE52EF8EC59542D95669B /* adhan_full.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FA0FFBD77B20CFE4E41B41DC /* adhan_full.m4a */; };
+		530564F65F87CE602DA9FF37 /* adhan_notify.caf in Resources */ = {isa = PBXBuildFile; fileRef = 057A81023FB1DAFC6AC40B51 /* adhan_notify.caf */; };
+		10D189A30BEEBCF6A739F972 /* adhkar.json in Resources */ = {isa = PBXBuildFile; fileRef = 29C674ADF3A920ED40234076 /* adhkar.json */; };
+		67163DE9B248FE69C730BDA0 /* quran.json in Resources */ = {isa = PBXBuildFile; fileRef = C9C58A0395F3BDE85A92E105 /* quran.json */; };
+		C2CB9B423E1ECF84B9C04811 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 75213DE330270B45EAD98360 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		84337AD8D27FCD69AF2C4FC2 /* Sakinah.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Sakinah.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FEDF35951FD325A3EE6EE301 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		374E4B79D46C6B0C53A532BE /* SakinahApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SakinahApp.swift; sourceTree = "<group>"; };
+		A2D2988065F77FF6147D41D7 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		D3245C366CE75E2F682CF498 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		0BA85D6DB5B56BA658134D54 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		B77AEFCE258E10E7701931D1 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		0CC9D982C7E2B839B4C8D6A4 /* AdhanPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdhanPlayer.swift; sourceTree = "<group>"; };
+		C288D1B352911EB0B7C682F9 /* AdhkarModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdhkarModels.swift; sourceTree = "<group>"; };
+		05A7FE4F5D2DEC236B8252FB /* AdhkarStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdhkarStore.swift; sourceTree = "<group>"; };
+		89253FB1D6D6FE14DF84CA5C /* LocationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationProvider.swift; sourceTree = "<group>"; };
+		33F93FD38553F8CAA124308E /* PrayerCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerCalculator.swift; sourceTree = "<group>"; };
+		8403DC6DEE32A0D5ABB81CC1 /* PrayerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerService.swift; sourceTree = "<group>"; };
+		4AB7AD931DE9364890512EEB /* QiblaProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiblaProvider.swift; sourceTree = "<group>"; };
+		C36432FC72188296A3F41EC5 /* QuranModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuranModels.swift; sourceTree = "<group>"; };
+		5EBCA11FE81697D570F970EE /* QuranStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuranStore.swift; sourceTree = "<group>"; };
+		47104DEE20F4F892862F0015 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		85831AF9CDBEB12CF84F1363 /* TasbihStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasbihStore.swift; sourceTree = "<group>"; };
+		D13BA3A71363F34FFDD96493 /* AdhkarCategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdhkarCategoryView.swift; sourceTree = "<group>"; };
+		CDEAA8315A5454B522586CBC /* AdhkarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdhkarView.swift; sourceTree = "<group>"; };
+		6236200084692ECA81F09613 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		9ED480EF0BFB5684B38D1EF3 /* PrayerTimesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesView.swift; sourceTree = "<group>"; };
+		5069A6C20353DA46055727FA /* QiblaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiblaView.swift; sourceTree = "<group>"; };
+		254D4F1463DA1E1FEA798F76 /* QuranReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuranReaderView.swift; sourceTree = "<group>"; };
+		5C286473A2A8BA163F986C26 /* QuranSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuranSearchView.swift; sourceTree = "<group>"; };
+		497A47BCFB102978A03D5643 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		1C5E5F67BB4C580627FAF663 /* SurahIndexView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurahIndexView.swift; sourceTree = "<group>"; };
+		1F025692AD0C8C9493C409C8 /* TasbihView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasbihView.swift; sourceTree = "<group>"; };
+		70ACF14F2BE515F297BE8A4A /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		82200D9F464DFE273D8D0B35 /* MushafPageText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MushafPageText.swift; sourceTree = "<group>"; };
+		A1C27D5ACE9682798FA37DAA /* AmiriQuran.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = AmiriQuran.ttf; sourceTree = "<group>"; };
+		FDC12709DDC5FCED5D00D648 /* IBMPlexSansArabic-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexSansArabic-Bold.ttf"; sourceTree = "<group>"; };
+		F93338EFC847790BEE47275E /* IBMPlexSansArabic-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexSansArabic-Medium.ttf"; sourceTree = "<group>"; };
+		43AC02D8D05D5F3196E56985 /* IBMPlexSansArabic-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexSansArabic-Regular.ttf"; sourceTree = "<group>"; };
+		37EA59F859764962A6BB4BAD /* IBMPlexSansArabic-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "IBMPlexSansArabic-SemiBold.ttf"; sourceTree = "<group>"; };
+		FCC4CB630FFA0474B27ECB6F /* OFL-Amiri.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-Amiri.txt"; sourceTree = "<group>"; };
+		B53F85775D92E346D7F96794 /* OFL-IBMPlexSansArabic.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-IBMPlexSansArabic.txt"; sourceTree = "<group>"; };
+		FA0FFBD77B20CFE4E41B41DC /* adhan_full.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = adhan_full.m4a; sourceTree = "<group>"; };
+		057A81023FB1DAFC6AC40B51 /* adhan_notify.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = adhan_notify.caf; sourceTree = "<group>"; };
+		29C674ADF3A920ED40234076 /* adhkar.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = adhkar.json; sourceTree = "<group>"; };
+		C9C58A0395F3BDE85A92E105 /* quran.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = quran.json; sourceTree = "<group>"; };
+		75213DE330270B45EAD98360 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3B96FA9CACC9DC7E737AFECE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		424153ED3CD079DB4DB459AF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				8CA40CF78A212ADEABD87ECF /* Sakinah */,
+				547D009064F7C3F13BEF3460 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8CA40CF78A212ADEABD87ECF /* Sakinah */ = {
+			isa = PBXGroup;
+			children = (
+				D1D0524B025E57AFFF263442 /* App */,
+				35D315DEBBF45F223B169A61 /* Core */,
+				A1C86A29E589D48EC70B6A32 /* Models */,
+				38DF21AEF4612506D6BE5CBE /* Views */,
+				86B30826509D60ACFBFFFEC0 /* Components */,
+				887A6F90336FF23D95C3914B /* Resources */,
+				75213DE330270B45EAD98360 /* Assets.xcassets */,
+				3B96FA9CACC9DC7E737AFECE /* Info.plist */,
+			);
+			path = Sakinah;
+			sourceTree = "<group>";
+		};
+		D1D0524B025E57AFFF263442 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FEDF35951FD325A3EE6EE301 /* RootView.swift */,
+				374E4B79D46C6B0C53A532BE /* SakinahApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		35D315DEBBF45F223B169A61 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				A2D2988065F77FF6147D41D7 /* Extensions.swift */,
+				D3245C366CE75E2F682CF498 /* Haptics.swift */,
+				0BA85D6DB5B56BA658134D54 /* Theme.swift */,
+				B77AEFCE258E10E7701931D1 /* Typography.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		A1C86A29E589D48EC70B6A32 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0CC9D982C7E2B839B4C8D6A4 /* AdhanPlayer.swift */,
+				C288D1B352911EB0B7C682F9 /* AdhkarModels.swift */,
+				05A7FE4F5D2DEC236B8252FB /* AdhkarStore.swift */,
+				89253FB1D6D6FE14DF84CA5C /* LocationProvider.swift */,
+				33F93FD38553F8CAA124308E /* PrayerCalculator.swift */,
+				8403DC6DEE32A0D5ABB81CC1 /* PrayerService.swift */,
+				4AB7AD931DE9364890512EEB /* QiblaProvider.swift */,
+				C36432FC72188296A3F41EC5 /* QuranModels.swift */,
+				5EBCA11FE81697D570F970EE /* QuranStore.swift */,
+				47104DEE20F4F892862F0015 /* SettingsStore.swift */,
+				85831AF9CDBEB12CF84F1363 /* TasbihStore.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		38DF21AEF4612506D6BE5CBE /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D13BA3A71363F34FFDD96493 /* AdhkarCategoryView.swift */,
+				CDEAA8315A5454B522586CBC /* AdhkarView.swift */,
+				6236200084692ECA81F09613 /* HomeView.swift */,
+				9ED480EF0BFB5684B38D1EF3 /* PrayerTimesView.swift */,
+				5069A6C20353DA46055727FA /* QiblaView.swift */,
+				254D4F1463DA1E1FEA798F76 /* QuranReaderView.swift */,
+				5C286473A2A8BA163F986C26 /* QuranSearchView.swift */,
+				497A47BCFB102978A03D5643 /* SettingsView.swift */,
+				1C5E5F67BB4C580627FAF663 /* SurahIndexView.swift */,
+				1F025692AD0C8C9493C409C8 /* TasbihView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		86B30826509D60ACFBFFFEC0 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				70ACF14F2BE515F297BE8A4A /* Components.swift */,
+				82200D9F464DFE273D8D0B35 /* MushafPageText.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		887A6F90336FF23D95C3914B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A1C27D5ACE9682798FA37DAA /* AmiriQuran.ttf */,
+				FDC12709DDC5FCED5D00D648 /* IBMPlexSansArabic-Bold.ttf */,
+				F93338EFC847790BEE47275E /* IBMPlexSansArabic-Medium.ttf */,
+				43AC02D8D05D5F3196E56985 /* IBMPlexSansArabic-Regular.ttf */,
+				37EA59F859764962A6BB4BAD /* IBMPlexSansArabic-SemiBold.ttf */,
+				FCC4CB630FFA0474B27ECB6F /* OFL-Amiri.txt */,
+				B53F85775D92E346D7F96794 /* OFL-IBMPlexSansArabic.txt */,
+				FA0FFBD77B20CFE4E41B41DC /* adhan_full.m4a */,
+				057A81023FB1DAFC6AC40B51 /* adhan_notify.caf */,
+				29C674ADF3A920ED40234076 /* adhkar.json */,
+				C9C58A0395F3BDE85A92E105 /* quran.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		547D009064F7C3F13BEF3460 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				84337AD8D27FCD69AF2C4FC2 /* Sakinah.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* Sakinah */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 354589B28580510B6EC24620 /* Build configuration list for PBXNativeTarget "Sakinah" */;
+			buildPhases = (
+				7A70D71C385290AF96BF1031 /* Sources */,
+				424153ED3CD079DB4DB459AF /* Frameworks */,
+				285BB1C1430063331E9F5DD0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Sakinah;
+			productName = Sakinah;
+			productReference = 84337AD8D27FCD69AF2C4FC2 /* Sakinah.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					42AEFBAE01D2DFD981F7DA7D = {
+						CreatedOnToolsVersion = 15.2;
+					};
+				};
+			};
+			buildConfigurationList = 1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject "Sakinah" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ar;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ar,
+				en,
+				Base,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 547D009064F7C3F13BEF3460 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* Sakinah */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		285BB1C1430063331E9F5DD0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D2FC22AEAD2AA47A0F6DEC13,
+				42F52FF3911FF70B2977E7E9,
+				47187B805D769DC4C46BF277,
+				1B6A481A5EA18FD2C6AC7FA4,
+				A0EB6E1AC467ABC683857779,
+				7395FAB41B65CC1A06820D91,
+				11B9E4EC67E98493CF15FA2C,
+				37FCE52EF8EC59542D95669B,
+				530564F65F87CE602DA9FF37,
+				10D189A30BEEBCF6A739F972,
+				67163DE9B248FE69C730BDA0,
+				C2CB9B423E1ECF84B9C04811 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7A70D71C385290AF96BF1031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6C179B3B0D0E0DF8ECAB656E,
+				87F5AFBF83DC7D63F3647767,
+				50C71036A918ED741BB683C6,
+				61C5F050A4FE47A3555483E3,
+				5D423E760ABDC2C3F0962029,
+				8A16CF1E99361BB3E58D4F44,
+				18915FFCE8DA10F1EC99D0F5,
+				45DFB9BBBAB5BC65C4A2B74B,
+				3BDEB27B36A6640B5573A835,
+				2BE1016466110F4101455877,
+				BDF18D3EDB7FD33A4B17681D,
+				9CB448829FE62D8BFE6A2399,
+				A07A1FD2B122DB676F9167C7,
+				488ACB5EA5BA4DD9E3528238,
+				3D1600E8BFC2E5165F613EE1,
+				5DB98475B20E4808B7DB8EA8,
+				C5FE2AE202D2B32F2F33EF6A,
+				38D5236B068CC36E49A602D1,
+				04C220BE67074AAA1B68B50D,
+				F08D1203ADEFD0D61BB04A2C,
+				D0551FF2892ABAA6B3BA573C,
+				09544F316984AED9A7CA25C7,
+				CEFAA7D7BD0C9368B060C5DD,
+				364487E00342B275A8B00335,
+				092D124D97AF7F4032C62763,
+				8A4D00808156058C4FEAE592,
+				5136B87100D2E578A2AC10A7,
+				6F2E00E9EE4D136AA27CCA23,
+				D564FECE3758DE24E49F7CCA,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		92E165A9035A603BE73D2E62 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E1D3BBA94590957B0374D6E9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F22D2FFCC45240A8FF5EBE4A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sakinah/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "سكينة";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahmed.sakinah;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+			name = Debug;
+		};
+		FE4F802C632EAD717BA35062 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sakinah/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "سكينة";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ahmed.sakinah;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject "Sakinah" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				92E165A9035A603BE73D2E62 /* Debug */,
+				E1D3BBA94590957B0374D6E9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		354589B28580510B6EC24620 /* Build configuration list for PBXNativeTarget "Sakinah" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F22D2FFCC45240A8FF5EBE4A /* Debug */,
+				FE4F802C632EAD717BA35062 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
