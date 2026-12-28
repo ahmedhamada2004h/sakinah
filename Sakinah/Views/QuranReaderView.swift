@@ -10,6 +10,8 @@ struct QuranReaderView: View {
     @State private var dragOffset: CGFloat = 0
     @State private var fontSize: CGFloat = 25
     @State private var bookmarkedPage: Int = 0
+    @State private var textMode = false
+    @StateObject private var images = MushafImageStore()
 
     private let totalPages = 604
 
@@ -48,11 +50,14 @@ struct QuranReaderView: View {
                 guard quran.isLoaded else { return }
                 pageNumber = quran.lastReadPage
                 bookmarkedPage = Store.int("bookmarkPage", default: 0)
+                images.load(page: pageNumber)
+                images.prefetch(pageNumber + 1)
             }
             .onChange(of: router.quranPage) { _, newValue in
                 guard let newValue = newValue else { return }
                 pageNumber = min(max(newValue, 1), totalPages)
                 quran.markRead(page: pageNumber)
+                images.load(page: pageNumber)
                 router.quranPage = nil
             }
         }
@@ -85,6 +90,7 @@ struct QuranReaderView: View {
                 Button("تكبير الخط") { fontSize = min(34, fontSize + 2) }
                 Button("تصغير الخط") { fontSize = max(19, fontSize - 2) }
                 Button("البحث في المصحف") { showSearch = true }
+                Button(textMode ? "عرض صور المصحف" : "عرض نص الصفحة") { textMode.toggle() }
             } label: {
                 Image(systemName: "ellipsis")
                     .font(.system(size: 13, weight: .semibold))
@@ -116,18 +122,32 @@ struct QuranReaderView: View {
 
     private var pageBody: some View {
         ScrollView(showsIndicators: false) {
-            if let page = quran.page(pageNumber) {
-                MushafPageText(page: page,
-                               surahs: surahMap,
-                               basmala: basmalaText,
-                               fontSize: fontSize,
-                               lineSpacing: fontSize * 0.55,
-                               textColor: UIColor(Theme.ink),
-                               accentColor: UIColor(Theme.gold))
-                    .frame(maxWidth: .infinity)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
+            VStack(spacing: 8) {
+                if textMode || images.didFail(page: pageNumber) {
+                    if let page = quran.page(pageNumber) {
+                        if images.didFail(page: pageNumber) {
+                            Text("تعذّر تحميل صورة الصفحة — عرض نصي")
+                                .font(Typo.regular(10))
+                                .foregroundStyle(Theme.inkFaint)
+                                .padding(.top, 6)
+                        }
+                        MushafPageText(page: page,
+                                       surahs: surahMap,
+                                       basmala: basmalaText,
+                                       fontSize: fontSize,
+                                       lineSpacing: fontSize * 0.55,
+                                       textColor: UIColor(Theme.ink),
+                                       accentColor: UIColor(Theme.gold))
+                            .frame(maxWidth: .infinity)
+                    }
+                } else {
+                    MushafPageImage(store: images, page: pageNumber) {
+                        images.retry(page: pageNumber)
+                    }
+                }
             }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 6)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .offset(x: dragOffset)
@@ -259,6 +279,9 @@ struct QuranReaderView: View {
             pageNumber = target
         }
         quran.markRead(page: target)
+        images.load(page: target)
+        images.prefetch(page: target + 1)
+        images.prefetch(page: target - 1)
         Haptics.tap()
     }
 }

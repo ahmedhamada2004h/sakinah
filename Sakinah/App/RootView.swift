@@ -42,7 +42,13 @@ struct RootView: View {
                 .tag(4)
                 .tabItem { Label("المسبحة", systemImage: "circle.hexagongrid.fill") }
         }
-        .onAppear(perform: configureTabBar)
+        .onAppear {
+            // On iOS 26 the system draws the Liquid Glass tab bar itself; the
+            // custom appearance is only needed on earlier systems.
+            if #unavailable(iOS 26.0) {
+                configureTabBar()
+            }
+        }
     }
 
     private func configureTabBar() {

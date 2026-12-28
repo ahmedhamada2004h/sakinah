@@ -42,12 +42,14 @@ body { font-family: 'Plex', sans-serif; -webkit-font-smoothing: antialiased; }
 .content { position: relative; padding: 48px 18px 0 18px; }
 .surah { text-align: center; font-family: 'Plex'; font-size: 13px; font-weight: 600; color: #A8802C; margin: 6px 0 4px 0; }
 .basmala { text-align: center; color: #A8802C; margin-bottom: 6px; }
-.card { background: linear-gradient(180deg, #15231E 0%, #101B17 100%); border: 1px solid #22322B; border-radius: 22px; padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.card { background: rgba(255,255,255,.075); backdrop-filter: blur(26px) saturate(170%); -webkit-backdrop-filter: blur(26px) saturate(170%); border: 1px solid rgba(255,255,255,.16); border-radius: 22px; padding: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 0 rgba(255,255,255,.06), 0 14px 34px rgba(0,0,0,.42); }
+.glassbar { background: rgba(255,255,255,.07); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); border-top: 1px solid rgba(255,255,255,.18); }
+.chip { background: rgba(255,255,255,.10); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.20); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
 .muted { color: #AAB4AD; } .faint { color: #6E7A72; } .gold { color: #D4AF5F; }
 .goldgrad { background: linear-gradient(135deg, #EDDCA4, #D4AF5F 45%, #A8863C); }
 .row { display: flex; align-items: center; }
 .between { justify-content: space-between; }
-.tabbar { position: absolute; bottom: 0; left: 0; right: 0; height: 76px; background: #0B1512; border-top: 1px solid #22322B; display: flex; align-items: flex-start; padding-top: 10px; }
+.tabbar { position: absolute; bottom: 0; left: 0; right: 0; height: 76px; background: rgba(11,21,18,.72); backdrop-filter: blur(28px) saturate(170%); -webkit-backdrop-filter: blur(28px) saturate(170%); border-top: 1px solid #22322B; display: flex; align-items: flex-start; padding-top: 10px; }
 .tabbar div { flex: 1; text-align: center; font-size: 10px; color: #6E7A72; }
 .tabbar div.on { color: #D4AF5F; font-weight: 600; }
 .tabbar span { display: block; font-size: 17px; margin-bottom: 3px; }
@@ -64,8 +66,8 @@ HOME = '''
         <div class="faint" style="font-size:12px;margin-top:3px">الاثنين ٢٨ ديسمبر</div>
       </div>
       <div class="row" style="gap:8px">
-        <div style="width:36px;height:36px;border-radius:50%;background:rgba(212,175,95,.12);display:flex;align-items:center;justify-content:center;color:#D4AF5F;font-size:15px">⚙</div>
-        <div style="color:#D4AF5F;background:rgba(212,175,95,.12);border-radius:20px;padding:7px 10px;font-size:10px">◉ الجيزة، مصر</div>
+        <div class="chip" style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#D4AF5F;font-size:15px">⚙</div>
+        <div class="chip" style="color:#D4AF5F;border-radius:20px;padding:7px 10px;font-size:10px">◉ الجيزة، مصر</div>
       </div>
     </div>
     <div class="card" style="margin-top:14px;display:flex;gap:16px;align-items:center">
@@ -171,6 +173,40 @@ QURAN = """
   </div>
 </div>
 """
+
+
+READING = """
+<div class="screen" style="background:#FBF6E7;color:#2A2118">
+  <div style="position:absolute;inset:4px 6px;border:1px solid rgba(168,128,44,.18);border-radius:2px;pointer-events:none"></div>
+  <div style="position:relative;padding:44px 0 78px 0;height:844px;display:flex;flex-direction:column">
+    <div class="row" style="padding:0 16px 6px 16px;gap:10px">
+      <div style="color:#A8802C;font-size:13px">▦</div>
+      <div style="font-size:15px;font-weight:600">سورة %SURAH%</div>
+      <div style="flex:1"></div>
+      <div style="color:#A8802C;font-size:12px;font-weight:500">الجزء %JUZ%</div>
+      <div style="color:#A8802C;font-size:13px">⋯</div>
+      <div style="color:#A8802C;font-size:14px">⚑</div>
+    </div>
+    <div style="height:1px;background:rgba(168,128,44,.28);margin:0 12px"></div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:4px 10px">
+      <img src="page182.webp" style="width:100%;max-height:100%;object-fit:contain" alt="">
+    </div>
+    <div class="row" style="padding:6px 14px 14px 14px;gap:10px">
+      <div style="color:#A8802C;font-size:12px;font-weight:700">‹</div>
+      <div style="color:#A8802C;border:1px solid rgba(168,128,44,.35);border-radius:20px;padding:4px 10px;font-size:10px;font-weight:500">◈ الحزب %HIZB%</div>
+      <div style="flex:1"></div>
+      <div style="color:#A8802C;font-size:11px;font-weight:600">%PAGENUM%</div>
+      <div style="flex:1"></div>
+      <div style="color:#8A948C;font-size:9px">%PAGENUM% / ٦٠٤</div>
+      <div style="color:#A8802C;font-size:12px;font-weight:700">›</div>
+    </div>
+  </div>
+  <div class="tabbar glassbar">
+    <div><span>⌂</span>الرئيسية</div><div class="on"><span>▭</span>المصحف</div><div><span>✦</span>الأذكار</div><div><span>➤</span>القبلة</div><div><span>◎</span>المسبحة</div>
+  </div>
+</div>
+"""
+
 
 def adhkar_card(text, ref, count, target, done, note=None):
     ring = ('<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(212,175,95,.18)" stroke-width="4"/>'
@@ -313,6 +349,10 @@ qhtml = (QURAN.replace('%PAGE%', page_html(page))
               .replace('%PAGENUM%', ar(page['n']))
               .replace('%SIZE%', '21'))
 write('quran.html', qhtml)
+write('reading.html', (READING.replace('%SURAH%', surah182)
+                             .replace('%JUZ%', ar(page['juz']))
+                             .replace('%HIZB%', ar(page['h']))
+                             .replace('%PAGENUM%', ar(page['n']))))
 write('adhkar.html', ADHKAR.replace('%CARDS%', cards))
 write('qibla.html', QIBLA.replace('%COMPASS%', compass_svg()))
 print('mockups written')

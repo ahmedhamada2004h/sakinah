@@ -22,7 +22,17 @@ ayah of every surah. The build script strips it from those 112 ayahs and stores 
 itself is taken from the data (surah 1, ayah 1); it is never retyped. Ayah wording
 is otherwise untouched.
 
-## 2. Page layout (604 Madani pages)
+## 2. Mushaf page images (what the reader shows)
+
+| Item | Value |
+| --- | --- |
+| Source | Miftah-Fentaw/Quran-Images (https://github.com/Miftah-Fentaw/Quran-Images), `webp/` folder |
+| Licence | MIT (repository LICENSE) |
+| Format | 1080×1440 WebP, 15-line Madani layout, transparent ink drawn on the app's paper colour |
+| Verified | 605 files: `000.webp` (bismillah plate) plus `001`–`604`, no gaps, no duplicates; sampled pages 1, 100, 182, 300, 604 are all 1080×1440; page 182 checked line for line against the printed Madani page |
+| Delivery | Not bundled (the set is ~180 MB). Each page is downloaded once from the jsDelivr CDN mirror and kept on the device permanently. If a page cannot be downloaded, the app falls back to the bundled Tanzil text for that page |
+
+## 3. Text layout used for search and as fallback (604 Madani pages)
 
 | Item | Value |
 | --- | --- |
@@ -30,7 +40,7 @@ is otherwise untouched.
 | Used for | the `page` and `juz` fields per ayah only; text is not taken from this source |
 | Check | page 2 starts at 2:1, page 3 at 2:6, page 187 at 9:1, page 604 = 112:1–114:6 (15 ayahs) — all match the standard Madani mushaf |
 
-## 3. Adhkar
+## 4. Adhkar
 
 | Item | Value |
 | --- | --- |
@@ -46,7 +56,7 @@ fabricated (Da'if Abi Dawud 5081, Silsilat al-Da'ifa 5286), Ibn Baz called it we
 and al-Arna'ut said its narrators are trustworthy but the report is mawquf with a
 munkar addition to the text.
 
-## 4. Adhan audio
+## 5. Adhan audio
 
 | Item | Value |
 | --- | --- |
@@ -54,21 +64,21 @@ munkar addition to the text.
 | Licence | Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/) |
 | Files | `adhan_full.m4a` (full recording, in-app playback), `adhan_notify.caf` (27 s extract, notification sound) |
 
-## 5. Fonts
+## 6. Fonts
 
 | Font | Use | Licence |
 | --- | --- | --- |
 | Amiri Quran 1.003 (https://github.com/aliftype/amiri) | Quran text | SIL Open Font License 1.1 (`OFL-Amiri.txt`) |
 | IBM Plex Sans Arabic 1.101 (https://github.com/google/fonts) | Interface | SIL Open Font License 1.1 (`OFL-IBMPlexSansArabic.txt`) |
 
-## 6. Prayer times
+## 7. Prayer times
 
 Computed on device with a Swift port of the PrayTimes algorithm (Hamid Zarrabi-Zadeh).
 Default method: Egyptian General Authority of Survey (Fajr 19.5°, Isha 17.5°).
 Verified against api.aladhan.com `method=5` for Giza on five dates spanning both DST
 periods: every time within ±1 minute.
 
-## 7. City coordinates (settings presets)
+## 8. City coordinates (settings presets)
 
 Geocoded once through OpenStreetMap Nominatim (city centres), stored as constants in
 `SettingsView.swift`.

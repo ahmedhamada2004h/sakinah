@@ -66,15 +66,7 @@ struct CardBackground: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(padding)
-            .background(
-                RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .fill(Theme.cardGradient)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: radius, style: .continuous)
-                            .stroke(Theme.hairline, lineWidth: bordered ? 1 : 0)
-                    )
-                    .shadow(color: Color.black.opacity(0.10), radius: 14, x: 0, y: 8)
-            )
+            .glassSurface(cornerRadius: radius)
     }
 }
 
