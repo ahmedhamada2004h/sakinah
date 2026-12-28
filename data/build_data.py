@@ -41,7 +41,7 @@ aq = json.load(open(os.path.join(SRC, 'aq_full.json'), encoding='utf-8'))['data'
 pagemap = {}
 for s in aq['surahs']:
     for a in s['ayahs']:
-        pagemap[(s['number'], a['numberInSurah'])] = (a['page'], a['juz'])
+        pagemap[(s['number'], a['numberInSurah'])] = (a['page'], a['juz'], a['hizbQuarter'])
 assert len(pagemap) == 6236
 
 # sanity: surah ayah counts agree between the two sources
@@ -91,8 +91,9 @@ print('basmala stripped from', stripped, 'surahs (expected 112)')
 # ---------- pages ----------
 pages = {}
 for (s, a) in order:
-    page, juz = pagemap[(s, a)]
-    pages.setdefault(page, {'n': page, 'juz': juz, 'ayahs': []})
+    page, juz, hizbQuarter = pagemap[(s, a)]
+    hizb = (hizbQuarter + 3) // 4
+    pages.setdefault(page, {'n': page, 'juz': juz, 'h': hizb, 'ayahs': []})
     pages[page]['ayahs'].append({'s': s, 'a': a, 't': tanz[(s, a)]})
 assert len(pages) == 604, len(pages)
 

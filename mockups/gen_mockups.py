@@ -12,7 +12,7 @@ EAST = '٠١٢٣٤٥٦٧٨٩'
 def ar(n):
     return ''.join(EAST[int(c)] if c.isdigit() else c for c in str(n))
 
-page = quran['pages'][1]  # page 2
+page = quran['pages'][181]  # page 182 (الأنفال), the page he sent
 basmala = quran['pages'][0]['ayahs'][0]['t']
 
 def page_html(page):
@@ -138,36 +138,39 @@ home = (HOME
         .replace('%TILE3%', tile('القبلة', '➤'))
         .replace('%TILE4%', tile('المسبحة', '◎')))
 
-QURAN = '''
-<div class="screen" style="background:linear-gradient(180deg,#F7F2E6,#EDE4CF);color:#14201B">
-  <div class="content">
-    <div class="row between">
-      <div style="width:34px;height:34px;border-radius:50%;background:rgba(168,128,44,.12);display:flex;align-items:center;justify-content:center;color:#A8802C">☰</div>
-      <div style="text-align:center">
-        <div style="font-size:16px;font-weight:600">سورة البقرة</div>
-        <div style="font-size:10px;color:#8A948C;margin-top:2px">الجزء ١ · صفحة ٢</div>
-      </div>
-      <div style="width:34px;height:34px;border-radius:50%;background:rgba(168,128,44,.12);display:flex;align-items:center;justify-content:center;color:#A8802C">⌕</div>
+QURAN = """
+<div class="screen" style="background:#FBF6E7;color:#2A2118">
+  <div style="position:absolute;inset:4px 6px;border:1px solid rgba(168,128,44,.18);border-radius:2px;pointer-events:none"></div>
+  <div style="position:relative;padding:44px 0 78px 0;height:844px;display:flex;flex-direction:column">
+    <div class="row" style="padding:0 16px 6px 16px;gap:10px">
+      <div style="color:#A8802C;font-size:13px">▦</div>
+      <div style="font-size:15px;font-weight:600">سورة %SURAH%</div>
+      <div style="flex:1"></div>
+      <div style="color:#A8802C;font-size:12px;font-weight:500">الجزء %JUZ%</div>
+      <div style="color:#A8802C;font-size:13px">⋯</div>
+      <div style="color:#A8802C;font-size:14px">⚑</div>
     </div>
-    <div style="margin-top:10px;height:640px;border-radius:24px;background:#FCF8EC;border:1px solid rgba(168,128,44,.45);box-shadow:0 10px 26px rgba(0,0,0,.14);padding:16px 14px;position:relative">
-      <div style="position:absolute;inset:6px;border:1px solid rgba(168,128,44,.18);border-radius:19px;pointer-events:none"></div>
-      <div class="row between" style="font-size:10px;color:#A8802C;padding:0 6px 6px 6px">
-        <div>الجزء ١</div><div>سورة البقرة</div>
-      </div>
-      <div style="font-family:'AmiriQ';font-size:25px;line-height:2.25;text-align:justify;direction:rtl;color:#14201B">
+    <div style="height:1px;background:rgba(168,128,44,.28);margin:0 12px"></div>
+    <div style="flex:1;overflow:hidden;padding:10px 14px 0 14px">
+      <div style="font-family:'AmiriQ';font-size:%SIZE%px;line-height:2.02;text-align:justify;direction:rtl;color:#2A2118">
         %PAGE%
       </div>
-      <div style="text-align:center;margin-top:8px">
-        <div style="display:inline-block;width:90px;height:1px;background:rgba(168,128,44,.45)"></div>
-        <div style="font-size:11px;font-weight:600;color:#A8802C;margin-top:4px">٢</div>
-      </div>
+    </div>
+    <div class="row" style="padding:6px 14px 14px 14px;gap:10px">
+      <div style="color:#A8802C;font-size:12px;font-weight:700">‹</div>
+      <div style="color:#A8802C;border:1px solid rgba(168,128,44,.35);border-radius:20px;padding:4px 10px;font-size:10px;font-weight:500">◈ الحزب %HIZB%</div>
+      <div style="flex:1"></div>
+      <div style="color:#A8802C;font-size:11px;font-weight:600">%PAGENUM%</div>
+      <div style="flex:1"></div>
+      <div style="color:#8A948C;font-size:9px">%PAGENUM% / ٦٠٤</div>
+      <div style="color:#A8802C;font-size:12px;font-weight:700">›</div>
     </div>
   </div>
   <div class="tabbar" style="background:#FBF6EA;border-top:1px solid #E4DAC3">
     <div><span>⌂</span>الرئيسية</div><div class="on"><span>▭</span>المصحف</div><div><span>✦</span>الأذكار</div><div><span>➤</span>القبلة</div><div><span>◎</span>المسبحة</div>
   </div>
 </div>
-'''
+"""
 
 def adhkar_card(text, ref, count, target, done, note=None):
     ring = ('<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(212,175,95,.18)" stroke-width="4"/>'
@@ -302,7 +305,14 @@ def write(name, body):
     return path
 
 write('home.html', home)
-write('quran.html', QURAN.replace('%PAGE%', page_html(page)))
+surah182 = [x for x in quran['surahs'] if x['n'] == 8][0]['name']
+qhtml = (QURAN.replace('%PAGE%', page_html(page))
+              .replace('%SURAH%', surah182)
+              .replace('%JUZ%', ar(page['juz']))
+              .replace('%HIZB%', ar(page['h']))
+              .replace('%PAGENUM%', ar(page['n']))
+              .replace('%SIZE%', '21'))
+write('quran.html', qhtml)
 write('adhkar.html', ADHKAR.replace('%CARDS%', cards))
 write('qibla.html', QIBLA.replace('%COMPASS%', compass_svg()))
 print('mockups written')

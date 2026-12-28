@@ -25,6 +25,7 @@ struct Ayah: Decodable, Identifiable, Hashable {
 struct MushafPage: Decodable, Identifiable, Hashable {
     let n: Int
     let juz: Int
+    let h: Int
     let surahs: [Int]
     let ayahs: [Ayah]
 
